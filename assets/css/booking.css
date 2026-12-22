@@ -1,0 +1,283 @@
+/* =========================================================
+   FORETHINK AGENCY — Book-a-Call Styles
+   Location: assets/css/booking.css
+   ========================================================= */
+
+/* ---------- BOOKING LAYOUT ---------- */
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* ---------- LEFT: FORM ---------- */
+.booking-form-panel {
+    padding: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.booking-form-panel h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.booking-form-panel > p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
+/* ---------- STEP HEADINGS ---------- */
+.form-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.form-section-heading:first-of-type {
+    margin-top: 0;
+}
+
+.form-section-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--electric-purple), var(--deep-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.form-section-heading h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--off-white);
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+/* ---------- TIME SLOTS ---------- */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.time-slot {
+    position: relative;
+}
+
+.time-slot input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.time-slot label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    background: var(--bg-black);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.time-slot label:hover {
+    border-color: var(--border-strong);
+    color: var(--off-white);
+}
+
+.time-slot input[type="radio"]:checked + label {
+    background: var(--electric-purple);
+    border-color: var(--electric-purple);
+    color: white;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.time-slot input[type="radio"]:focus + label {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* ---------- DATE INPUT ---------- */
+input[type="date"] {
+    padding: 13px 16px;
+    background: var(--bg-black);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+    color-scheme: dark;
+}
+
+input[type="date"]:focus {
+    border-color: var(--electric-purple);
+    background: var(--bg-dark);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+/* ---------- RIGHT: SUMMARY PANEL ---------- */
+.booking-summary {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.summary-card {
+    padding: 32px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--electric-purple), var(--deep-purple));
+}
+
+.summary-card h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summary-card h3 i {
+    color: var(--electric-purple);
+    font-size: 20px;
+}
+
+.summary-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+}
+
+.summary-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.summary-list li i {
+    color: var(--electric-purple);
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.summary-list li strong {
+    color: var(--off-white);
+    display: block;
+    margin-bottom: 2px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* ---------- BOOKING ALERT ---------- */
+.booking-alert {
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.booking-alert i {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.booking-alert.success {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #86EFAC;
+}
+
+.booking-alert.success i { color: #22C55E; }
+
+.booking-alert.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #FCA5A5;
+}
+
+.booking-alert.error i { color: #EF4444; }
+
+/* ---------- TIMEZONE NOTE ---------- */
+.timezone-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.timezone-note i {
+    color: var(--electric-purple);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+    .booking-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .booking-summary {
+        position: static;
+    }
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .booking-form-panel { padding: 28px 22px; }
+    .time-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .summary-card { padding: 26px 22px; }
+}

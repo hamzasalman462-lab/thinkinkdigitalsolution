@@ -1,0 +1,34 @@
+/* =========================================================
+   HERO 3D PARTICLE BACKGROUND
+   Drawn by assets/js/hero-3d.js
+   ========================================================= */
+
+/* Particles sit above the hero background and below the text */
+.hero-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-inner,
+.page-hero-inner,
+.service-detail-hero-inner,
+.post-hero-inner,
+.project-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (max-width: 768px) {
+    .hero-particles { display: none !important; }
+}
+
+/* Customizer master toggle off */
+body[data-anim="off"] .hero-particles,
+.anim-disabled .hero-particles {
+    display: none !important;
+}

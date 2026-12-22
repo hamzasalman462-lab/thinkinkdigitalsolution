@@ -1,0 +1,129 @@
+/* =========================================================
+   FORETHINK AGENCY — Navbar / Global Responsive Fix
+   Location: assets/css/responsive.css
+   Load AFTER style.css (header.php does this).
+   Fixes: mobile menu hidden/clipped. The menu was position:fixed
+   inside .nav-pill, which has backdrop-filter + overflow:hidden,
+   so it was clipped to the pill. It is now absolute under the pill.
+   ========================================================= */
+
+/* Prevent any sideways scroll on small screens */
+/* Stops one wide element from making mobile browsers zoom the whole page out
+   (which leaves a blank strip on the right and a navbar wider than the page).
+   Needs BOTH html and body. 'clip' (unlike 'hidden') creates no scroll container,
+   so scrolling stays smooth. 'hidden' first = fallback for older browsers. */
+html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
+img, video, iframe, svg { max-width: 100%; }
+
+/* ---------- NOTEBOOK (993–1199): tighten the pill ---------- */
+@media (max-width: 1199px) and (min-width: 993px) {
+    .nav-pill-link { padding: 10px 12px; font-size: 13.5px; }
+    .nav-pill-cta  { padding: 10px 14px; }
+}
+
+/* ---------- TABLET (769–992): icons + labels hidden, compact ---------- */
+@media (max-width: 992px) and (min-width: 769px) {
+    .nav-pill { padding: 8px 10px 8px 14px; }
+    .nav-pill-link span { display: none; }
+    .nav-pill-link { padding: 10px 12px; }
+    .nav-pill-link i { font-size: 18px; }
+    .nav-pill-cta span { display: inline; }
+}
+
+/* ---------- MOBILE (<=768): hamburger menu ---------- */
+@media (max-width: 768px) {
+    body { padding-top: 84px; }
+
+    .nav-liquid-pill { top: 10px; width: calc(100% - 20px); }
+
+    .nav-pill {
+        padding: 8px 10px 8px 12px;
+        overflow: visible !important;      /* lets the dropdown show */
+        gap: 8px;
+    }
+    .nav-pill::before { border-radius: 999px; }
+
+    .nav-pill-brand { max-width: 60%; padding: 4px 8px 4px 4px; }
+    .brand-text { display: inline; font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Spacer pushes cta + toggle to the right */
+    .nav-pill-brand { margin-right: auto; }
+
+    .nav-pill-cta { padding: 10px 12px !important; }
+    .nav-pill-cta span { display: none !important; }
+
+    .theme-toggle-btn { flex-shrink: 0; }
+
+    .nav-pill-toggle {
+        display: flex !important;
+        width: 42px; height: 42px;
+        position: relative; z-index: 3;
+    }
+
+    /* The dropdown menu */
+    .nav-pill-items {
+        display: none !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: auto !important;
+        flex: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 4px !important;
+        padding: 12px !important;
+        margin: 0 !important;
+        background: #13131A !important;
+        border: 1px solid rgba(139, 92, 246, 0.35) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8) !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        max-height: calc(100vh - 110px);
+        max-height: calc(100dvh - 110px);
+        overflow-y: auto !important;
+        z-index: 9999 !important;
+    }
+    .nav-pill-items.open {
+        display: flex !important;
+        animation: ftMenuIn 0.25s ease-out;
+    }
+    .nav-pill-items > li { width: 100%; }
+
+    .nav-pill-items .nav-pill-link {
+        display: flex !important;
+        width: 100%;
+        padding: 14px 16px !important;
+        font-size: 15.5px !important;
+        color: #F5F3FF !important;
+        border-radius: 12px !important;
+        gap: 12px !important;
+    }
+    .nav-pill-items .nav-pill-link span { display: inline !important; }
+    .nav-pill-items .nav-pill-link.active::after { display: none; }
+    .nav-pill-items .nav-pill-link.active {
+        background: rgba(139, 92, 246, 0.2) !important;
+    }
+
+    .whatsapp-float { bottom: 20px; right: 16px; }
+    .site-footer { padding: 48px 0 20px; margin-top: 48px; }
+}
+
+@keyframes ftMenuIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .brand-text { display: none; }
+    .nav-pill-brand { max-width: 56px; }
+}
+
+/* Large screens: keep layout from stretching too wide */
+@media (min-width: 1600px) {
+    .container-ft { max-width: 1320px; }
+}

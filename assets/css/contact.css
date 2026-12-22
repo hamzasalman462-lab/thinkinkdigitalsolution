@@ -1,0 +1,369 @@
+/* =========================================================
+   FORETHINK AGENCY — Contact & Book-a-Call Styles
+   Location: assets/css/contact.css
+   ========================================================= */
+
+/* ---------- LAYOUT ---------- */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* ---------- LEFT: INFO PANEL ---------- */
+.contact-info {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-info-heading {
+    margin-bottom: 12px;
+}
+
+.contact-info-heading h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.contact-info-heading p {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.contact-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    color: inherit;
+}
+
+.contact-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--electric-purple);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.contact-card-body {
+    min-width: 0;
+}
+
+.contact-card-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.contact-card-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--off-white);
+    word-break: break-word;
+}
+
+.contact-card-sub {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.contact-social-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ---------- RIGHT: FORM PANEL ---------- */
+.contact-form-panel {
+    padding: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.contact-form-panel h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.contact-form-panel > p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
+/* ---------- FORM FIELDS ---------- */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.form-row.single {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--off-white);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.form-group label .req {
+    color: var(--electric-purple);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 13px 16px;
+    background: var(--bg-black);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--electric-purple);
+    background: var(--bg-dark);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23B4B4C4'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: #EF4444;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.form-error {
+    font-size: 12.5px;
+    color: #EF4444;
+    margin-top: 4px;
+}
+
+.form-help {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Honeypot field — hidden but not display:none (bots are smart) */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- FORM ALERTS ---------- */
+.form-alert {
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.form-alert i {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.form-alert.success {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #86EFAC;
+}
+
+.form-alert.success i { color: #22C55E; }
+
+.form-alert.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #FCA5A5;
+}
+
+.form-alert.error i { color: #EF4444; }
+
+/* ---------- SUBMIT BUTTON ---------- */
+.form-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.form-privacy-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 300px;
+    line-height: 1.5;
+}
+
+/* ---------- WHATSAPP LARGE BUTTON ---------- */
+.whatsapp-cta-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: rgba(37, 211, 102, 0.08);
+    border: 1px solid rgba(37, 211, 102, 0.25);
+    border-radius: var(--radius-md);
+    margin-top: 20px;
+    text-decoration: none;
+    transition: var(--transition);
+    color: inherit;
+}
+
+.whatsapp-cta-block:hover {
+    background: rgba(37, 211, 102, 0.15);
+    border-color: rgba(37, 211, 102, 0.5);
+    transform: translateY(-2px);
+    color: inherit;
+}
+
+.whatsapp-cta-block .icon-wrap {
+    width: 48px;
+    height: 48px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.whatsapp-cta-block .label {
+    font-size: 12px;
+    color: #86EFAC;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+}
+
+.whatsapp-cta-block .title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--off-white);
+}
+
+.whatsapp-cta-block .arrow {
+    margin-left: auto;
+    color: #25D366;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* ---------- SERVICE PRESELECT NOTICE ---------- */
+.preselect-notice {
+    padding: 14px 18px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--off-white);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.preselect-notice i {
+    color: var(--electric-purple);
+    font-size: 18px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 992px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .contact-info {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-form-panel { padding: 28px 22px; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-submit-row { flex-direction: column; align-items: stretch; }
+    .form-privacy-note { max-width: none; }
+}

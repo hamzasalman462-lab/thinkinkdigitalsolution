@@ -1,0 +1,12 @@
+# FORETHINK AGENCY — robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /assets/uploads/
+
+# Sitemap
+Sitemap: http://localhost/forethink/sitemap.php

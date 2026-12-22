@@ -1,0 +1,27 @@
+/* =========================================================
+   FORETHINK AGENCY — Magnetic Snap & Click CSS
+   Location: assets/css/magnetic-master.css
+   ========================================================= */
+
+/* Movement is animated by JS, so no transition is set here
+   (this keeps your buttons' own colour/shadow transitions) */
+.mag-target.is-locked {
+    will-change: translate, scale;
+}
+
+/* Click feedback for buttons and links across the site.
+   `scale` does not replace an element's existing transform. */
+button:active,
+a:active,
+.mag-target:active {
+    scale: 0.97 !important;
+}
+
+/* Kill switches */
+@media (prefers-reduced-motion: reduce), (hover: none), (max-width: 768px) {
+    .mag-target { translate: none !important; scale: none !important; }
+}
+body[data-anim="off"] .mag-target {
+    translate: none !important;
+    scale: none !important;
+}
